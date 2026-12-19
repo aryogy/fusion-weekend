@@ -1,0 +1,15 @@
+runs/
+case.json
+.env*
+__pycache__/
+.env
+.venv/
+*.csv
+*.dat
+*.zip
+*.log
+*.pem
+*.key
+*.p12
+*.local.json
+.DS_Store
