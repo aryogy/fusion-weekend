@@ -1,0 +1,62 @@
+{
+  "fusion_test_url": "https://your-test-pod.example.invalid",
+  "hdl": {
+    "source_owner": "HCM_REGRESSION_TEST",
+    "legal_employer": "REPLACE_WITH_TEST_LEGAL_EMPLOYER",
+    "business_unit": "REPLACE_WITH_TEST_BUSINESS_UNIT",
+    "legislation": "AU",
+    "person_type": "Employee",
+    "salary_basis": "REPLACE_WITH_TEST_ANNUAL_SALARY_BASIS",
+    "termination_action": "RESIGNATION",
+    "termination_reason": "",
+    "assignment_extra": {},
+    "work_relationship_extra": {}
+  },
+  "flow": {
+    "flow_name": "REPLACE_WITH_TEST_FLOW",
+    "task_name": "REPLACE_WITH_TEST_EXTRACT_TASK",
+    "legislative_data_group": "REPLACE_WITH_TEST_LDG",
+    "integration_name": "REPLACE_WITH_TEST_DELIVERY_INTEGRATION_NAME",
+    "parameters": {
+      "Effective Date": "{effective_date}",
+      "Changes Only": "N"
+    },
+    "baseline_parameters": null
+  },
+  "csv": {
+    "person_column": "PERSON_NUMBER",
+    "termination_date_column": "TERMINATION_DATE",
+    "salary_column": "ANNUAL_SALARY",
+    "date_format": "%Y-%m-%d",
+    "delimiter": ",",
+    "record_type_column": null,
+    "termination_record_type": null
+  },
+  "dates": {
+    "hire": "2026-07-01",
+    "effective": "2026-12-15",
+    "baseline": "2026-12-10"
+  },
+  "workers": [
+    {
+      "id": "BACKDATED",
+      "starting_salary": "100000.00",
+      "termination_date": "2026-12-11",
+      "expected_termination": {"date": "2026-12-11", "salary": "100000.00"}
+    },
+    {
+      "id": "SAME_DAY",
+      "starting_salary": "90000.00",
+      "salary_change": {"date": "2026-12-13", "salary": "95000.00"},
+      "termination_date": "2026-12-15",
+      "expected_termination": {"date": "2026-12-15", "salary": "95000.00"}
+    },
+    {
+      "id": "CONTINUING",
+      "starting_salary": "85000.00",
+      "salary_change": {"date": "2026-12-13", "salary": "87000.00"},
+      "termination_date": null,
+      "expected_termination": null
+    }
+  ]
+}
